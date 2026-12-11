@@ -8,12 +8,10 @@
 /* VOICE  guild notice board: plain ranked lists, numbers first
    IDEA   a raid-night loot sheet pinned up for the rogues
    PICTURE each table is the picture; DPS bars carry the ranking
-   COLOUR night slate ground, rogue-class yellow as the one accent, red for losses
+   COLOUR dark only: night slate ground, rogue-class yellow as the one accent, red for losses
    TYPE   Inter Tight titles, Inter body; LAYOUT one column, three numbered sections */
-:root { color-scheme: light dark; --bg: light-dark(#f6f5f0, #111418); --panel: light-dark(#ffffff, #1a1f26);
-  --line: light-dark(#e2e0d8, #232a33); --ink: light-dark(#1b1d21, #e8e8e8); --muted: light-dark(#5d6470, #a3acb8);
-  --bar: light-dark(#e9e3bf, #2b3547); --accent: light-dark(#8a7400, #fff468); --chip: #fff468; --neg: light-dark(#b3261e, #ef7b7b); }
-:root[data-theme=light] { color-scheme: light; } :root[data-theme=dark] { color-scheme: dark; }
+:root, :root[data-theme=light], :root[data-theme=dark] { color-scheme: dark; --bg: #0f1216; --panel: #171c23;
+  --line: #262e39; --ink: #e8e8e8; --muted: #a3acb8; --bar: #2b3547; --accent: #fff468; --chip: #fff468; --neg: #ef7b7b; }
 * { box-sizing: border-box; min-width: 0; }
 body { margin:0; font:15px/1.5 Inter, system-ui, -apple-system, "Segoe UI", sans-serif; background:var(--bg); color:var(--ink); overflow-x:clip; }
 main { max-width:1100px; margin:0 auto; padding:clamp(22px,4vw,44px) max(4vw,14px) 60px; }
@@ -30,25 +28,25 @@ nav a { padding:8px 12px; border:1px solid var(--line); border-radius:999px; bac
 .note { background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:6px 16px; color:var(--ink); }
 .note li { margin:6px 0; }
 .scroll { overflow-x:auto; }
-table { width:100%; border-collapse:collapse; background:var(--panel); border:1px solid var(--line); border-radius:8px; }
-th, td { padding:7px 9px; border-bottom:1px solid var(--line); text-align:left; vertical-align:middle; }
-th { white-space:nowrap; color:var(--muted); font-weight:600; font-size:13px; }
-th.n, td.n { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
-td.src { color:var(--muted); }
-td.src .bonus { font-size:13px; opacity:.8; }
-td.dps { position:relative; min-width:110px; }
-td.dps .bar { position:absolute; right:0; top:7px; bottom:7px; background:var(--bar); border-radius:3px; }
-td.dps b { position:relative; font-weight:650; }
+table.rank { width:100%; border-collapse:collapse; background:var(--panel); border:1px solid var(--line); border-radius:8px; }
+.rank th, .rank td { padding:7px 9px; border-bottom:1px solid var(--line); text-align:left; vertical-align:middle; }
+.rank th { white-space:nowrap; color:var(--muted); font-weight:600; font-size:13px; }
+.rank th.n, .rank td.n { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
+.rank td.src { color:var(--muted); }
+.rank td.src .bonus { font-size:13px; opacity:.8; }
+.rank td.dps { position:relative; min-width:110px; }
+.rank td.dps .bar { position:absolute; right:0; top:7px; bottom:7px; background:var(--bar); border-radius:3px; }
+.rank td.dps b { position:relative; font-weight:650; }
 .neg { color:var(--neg); }
-.q-poor { color:light-dark(#6b6b6b,#9d9d9d); } .q-common { color:var(--ink); } .q-uncommon { color:light-dark(#1a7f00,#1eff00); }
-.q-rare { color:light-dark(#0059b3,#3d95f0); } .q-epic { color:light-dark(#7a22c2,#b469f5); } .q-legendary { color:light-dark(#b85400,#ff8000); }
+.q-poor { color:#9d9d9d; } .q-common { color:var(--ink); } .q-uncommon { color:#1eff00; }
+.q-rare { color:#3d95f0; } .q-epic { color:#b469f5; } .q-legendary { color:#ff8000; }
 .tag { font-size:12px; background:var(--chip); color:#111; border-radius:4px; padding:1px 6px; margin-left:6px; white-space:nowrap; }
 .fail { color:var(--muted); font-size:13px; }
 a { text-decoration:none; } a:hover { text-decoration:underline; }
 a:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
 html { scroll-padding-top:16px; }
 @media (max-width:600px) {
-  table { font-size:13px; } .stack thead { display:none; }
+  table.rank { font-size:13px; } .stack thead { display:none; }
   .stack tr { display:grid; padding-block:8px; border-bottom:1px solid var(--line); }
   .stack td { display:flow-root; border:0; padding:3px 10px; padding-inline-start:7em; text-align:start; }
   .stack td::before { content:attr(data-l); float:inline-start; width:6.5em; margin-inline-start:-6.5em; color:var(--muted); }
@@ -69,7 +67,7 @@ html { scroll-padding-top:16px; }
 <p class="meta">Talents <code>005320011-320003-025210231321101151</code> · off hand
 <a href="https://www.wowhead.com/forever/item=871" target="_blank" rel="noopener">Flurry Axe</a>
 · top 30 of 494 one-hand main-hand weapons · ±2.5 DPS per result (95%)</p>
-<div class="scroll"><table class="stack"><thead><tr><th class="n">#</th><th>Weapon</th><th>Type</th><th class="n">iLvl</th><th>Source</th>
+<div class="scroll"><table class="rank stack"><thead><tr><th class="n">#</th><th>Weapon</th><th>Type</th><th class="n">iLvl</th><th>Source</th>
 <th class="n">DPS</th><th class="n">vs #1</th></tr></thead><tbody>
 <tr><td class="n">1</td><td><a href="https://www.wowhead.com/forever/item=272452" target="_blank" rel="noopener" class="q-epic">Premier High Warlord&#x27;s Blade</a></td><td>Sword</td><td class="n">65</td><td class="src">PVP</td><td class="n dps"><span class="bar" style="width:100.0%"></span><b>1146.2</b></td><td class="n ">—</td></tr>
 <tr><td class="n">2</td><td><a href="https://www.wowhead.com/forever/item=272592" target="_blank" rel="noopener" class="q-epic">Premier High Warlord&#x27;s Cleaver</a></td><td>Axe</td><td class="n">65</td><td class="src">PVP</td><td class="n dps"><span class="bar" style="width:100.0%"></span><b>1146.2</b></td><td class="n ">+0.0</td></tr>
@@ -108,7 +106,7 @@ html { scroll-padding-top:16px; }
 <p class="meta">Talents <code>00530311231251031-32030302020103-001</code> · off hand
 <a href="https://www.wowhead.com/forever/item=18392" target="_blank" rel="noopener">Distracting Dagger</a>
 · top 30 of 146 daggers · ±2.7 DPS per result (95%)</p>
-<div class="scroll"><table class="stack"><thead><tr><th class="n">#</th><th>Weapon</th><th>Type</th><th class="n">iLvl</th><th>Source</th>
+<div class="scroll"><table class="rank stack"><thead><tr><th class="n">#</th><th>Weapon</th><th>Type</th><th class="n">iLvl</th><th>Source</th>
 <th class="n">DPS</th><th class="n">vs #1</th></tr></thead><tbody>
 <tr><td class="n">1</td><td><a href="https://www.wowhead.com/forever/item=12590" target="_blank" rel="noopener" class="q-epic">Felstriker</a></td><td>Dagger</td><td class="n">63</td><td class="src">Blackrock Spire (Dungeon) Warchief Rend Blackhand</td><td class="n dps"><span class="bar" style="width:100.0%"></span><b>1034.6</b></td><td class="n ">—</td></tr>
 <tr><td class="n">2</td><td><a href="https://www.wowhead.com/forever/item=272596" target="_blank" rel="noopener" class="q-epic">Premier High Warlord&#x27;s Razor</a></td><td>Dagger</td><td class="n">65</td><td class="src">PVP</td><td class="n dps"><span class="bar" style="width:97.0%"></span><b>1033.3</b></td><td class="n neg">-1.3</td></tr>
@@ -147,7 +145,7 @@ html { scroll-padding-top:16px; }
 <p class="meta">Talents <code>00530320241001-320013220201232115</code> · off hand
 <a href="https://www.wowhead.com/forever/item=871" target="_blank" rel="noopener">Flurry Axe</a>
 · top 30 of 494 one-hand main-hand weapons · ±2.5 DPS per result (95%)</p>
-<div class="scroll"><table class="stack"><thead><tr><th class="n">#</th><th>Weapon</th><th>Type</th><th class="n">iLvl</th><th>Source</th>
+<div class="scroll"><table class="rank stack"><thead><tr><th class="n">#</th><th>Weapon</th><th>Type</th><th class="n">iLvl</th><th>Source</th>
 <th class="n">DPS</th><th class="n">vs #1</th></tr></thead><tbody>
 <tr><td class="n">1</td><td><a href="https://www.wowhead.com/forever/item=272452" target="_blank" rel="noopener" class="q-epic">Premier High Warlord&#x27;s Blade</a></td><td>Sword</td><td class="n">65</td><td class="src">PVP</td><td class="n dps"><span class="bar" style="width:100.0%"></span><b>1043.7</b></td><td class="n ">—</td></tr>
 <tr><td class="n">2</td><td><a href="https://www.wowhead.com/forever/item=272592" target="_blank" rel="noopener" class="q-epic">Premier High Warlord&#x27;s Cleaver</a></td><td>Axe</td><td class="n">65</td><td class="src">PVP</td><td class="n dps"><span class="bar" style="width:100.0%"></span><b>1043.7</b></td><td class="n ">+0.0</td></tr>
