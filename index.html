@@ -9,7 +9,7 @@
    IDEA   a raid-night loot sheet pinned up for the rogues
    PICTURE each table is the picture; DPS bars carry the ranking
    COLOUR dark only: night slate ground, rogue-class yellow as the one accent, red for losses
-   TYPE   Inter Tight titles, Inter body; LAYOUT one column, three numbered sections */
+   TYPE   Inter Tight titles, Inter body; LAYOUT one column, pick a hand then a build, one table at a time */
 :root, :root[data-theme=light], :root[data-theme=dark] { color-scheme: dark; --bg: #0f1216; --panel: #171c23;
   --line: #262e39; --ink: #e8e8e8; --muted: #a3acb8; --bar: #2b3547; --accent: #fff468; --chip: #fff468; --neg: #ef7b7b; }
 * { box-sizing: border-box; min-width: 0; }
@@ -18,20 +18,18 @@ main { max-width:1100px; margin:0 auto; padding:clamp(22px,4vw,44px) max(4vw,14p
 h1, h2 { font-family:"Inter Tight", Inter, system-ui, sans-serif; text-wrap:balance; }
 h1 { font-size:clamp(28px,4.4vw,40px); line-height:1.05; margin:0; }
 h1 small { display:block; font-size:15px; font-weight:400; color:var(--muted); margin-top:8px; line-height:1.4; }
-h2 { font-size:21px; margin:38px 0 4px; display:flex; align-items:center; gap:10px; }
-.num { display:inline-grid; place-items:center; width:28px; height:28px; border-radius:50%; background:var(--chip); color:#111; font-size:14px; flex:none; }
+h2 { font-size:21px; margin:26px 0 4px; }
 nav { display:grid; gap:8px; margin:16px 0; }
 .navrow { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
-.navrow span { width:5.5em; color:var(--muted); font-size:13px; font-weight:600; }
-h2.group { font-size:26px; margin:52px 0 0; padding-top:16px; border-top:2px solid var(--line); display:block; }
-h2.group small { display:block; font:400 14px/1.4 Inter, system-ui, sans-serif; color:var(--muted); margin-top:4px; }
-h2 .hand { font-size:13px; font-weight:600; color:var(--muted); border:1px solid var(--line); border-radius:999px; padding:2px 9px; }
-nav a { padding:8px 12px; border:1px solid var(--line); border-radius:999px; background:var(--panel); color:var(--ink); min-height:40px; display:inline-flex; align-items:center; }
+nav button { font:inherit; padding:8px 14px; border:1px solid var(--line); border-radius:999px; background:var(--panel); color:var(--ink); min-height:40px; cursor:pointer; }
+nav button:hover { border-color:var(--muted); }
+nav button[aria-pressed=true] { background:var(--accent); border-color:var(--accent); color:#111; font-weight:600; }
+.pages { display:flex; gap:20px; margin-bottom:26px; }
+.pages a { color:var(--muted); padding:8px 0; font-weight:600; border-bottom:2px solid transparent; }
+.pages a[aria-current] { color:var(--ink); border-color:var(--accent); }
 .meta { color:var(--muted); margin:0 0 10px; font-size:14px; }
 .meta code { color:var(--ink); overflow-wrap:anywhere; }
 .meta a { color:var(--accent); }
-.note { background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:6px 16px; color:var(--ink); }
-.note li { margin:6px 0; }
 .scroll { overflow-x:auto; }
 table.rank { width:100%; border-collapse:collapse; background:var(--panel); border:1px solid var(--line); border-radius:8px; }
 .rank th, .rank td { padding:7px 9px; border-bottom:1px solid var(--line); text-align:left; vertical-align:middle; }
@@ -48,31 +46,27 @@ table.rank { width:100%; border-collapse:collapse; background:var(--panel); bord
 .tag { font-size:12px; background:var(--chip); color:#111; border-radius:4px; padding:1px 6px; margin-left:6px; white-space:nowrap; }
 .fail { color:var(--muted); font-size:13px; }
 a { text-decoration:none; } a:hover { text-decoration:underline; }
-a:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+a:focus-visible, button:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
 html { scroll-padding-top:16px; }
 @media (max-width:600px) {
-  table.rank { font-size:13px; } .stack thead { display:none; }
-  .stack tr { display:grid; padding-block:8px; border-bottom:1px solid var(--line); }
-  .stack td { display:flow-root; border:0; padding:3px 10px; padding-inline-start:7em; text-align:start; }
-  .stack td::before { content:attr(data-l); float:inline-start; width:6.5em; margin-inline-start:-6.5em; color:var(--muted); }
-  .stack td.dps .bar { display:none; } .stack td:empty { display:none; }
+  /* phones: rank, weapon and DPS only, one line per weapon */
+  .rank :is(th, td):is(:nth-child(3), :nth-child(4), :nth-child(5), :nth-child(7)) { display:none; }
+  table.rank { table-layout:fixed; } .rank th, .rank td { padding:9px 5px; }
+  .rank :is(th, td):first-child { width:28px; padding-inline:0 4px; } .rank :is(th, td):nth-child(6) { width:62px; }
+  .rank td:nth-child(2) { font-size:13px; letter-spacing:-.015em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .rank td.dps { min-width:0; font-size:14px; } .tag { font-size:11px; padding:0 4px; margin-left:4px; }
 }
 </style></head><body><main>
+<div class="pages"><a href="index.html" aria-current="page">Weapon rankings</a><a href="bis.html">BiS gear</a></div>
 <h1>CBA Guild · Rogue P1 Weapon List<small>Phase 1 main-hand and off-hand rankings from WoWSims Forever · 2026-12-15</small></h1>
-<nav><div class="navrow"><span>Main hand</span><a href="#dm_noslice">Death Mark no Slice · Flurry Axe OH</a><a href="#dm_noslice_dd">Death Mark no Slice · Distracting Dagger OH</a><a href="#asn_muti">Asn Muti (daggers)</a><a href="#combat_venom">Combat Venom</a></div><div class="navrow"><span>Off hand</span><a href="#dm_noslice_oh">Death Mark no Slice</a><a href="#asn_muti_oh">Asn Muti (daggers)</a><a href="#combat_venom_oh">Combat Venom</a></div></nav>
-<div class="note"><ul>
-<li>Each table swaps one weapon only. Main-hand tables keep the off hand fixed; off-hand tables keep the main hand fixed (Persuader, or Felstriker for Mutilate) and leave that weapon out of the list, since both are Unique. Everything else stays the same: Human, the same raid gear, buffs, consumables and level 63 raid boss target, 180 s fights.</li>
-<li>Every weapon is enchanted with Crusader and gets the stone that fits it: Dense Sharpening Stone on axes, daggers and swords, Dense Weightstone on maces and fist weapons.</li>
-<li>Each weapon runs 1,000 iterations with the same random seed, so each DPS figure carries a few DPS of noise (the exact margin is above each table). Weapons within 2–3 DPS of each other are effectively tied.</li>
-<li>Grey text under a source is a bonus against one creature type. The target here has no type, so that bonus does not apply.</li>
-</ul></div>
-<h2 class="group">Main hand rankings<small>Off hand fixed, main hand swapped.</small></h2>
-<section id="dm_noslice">
-<h2><span class="num">1</span>Death Mark no Slice · Flurry Axe OH <span class="hand">Main hand</span></h2>
+<nav><div class="navrow" role="group" aria-label="Hand"><button type="button" data-hand="mh">Main hand</button><button type="button" data-hand="oh">Off hand</button></div><div class="navrow" role="group" aria-label="Talents"><button type="button" data-spec="Death Mark no Slice">Death Mark no Slice</button><button type="button" data-spec="Asn Muti (daggers)">Asn Muti (daggers)</button><button type="button" data-spec="Combat Venom">Combat Venom</button></div></nav>
+
+<section id="dm_noslice" data-hand="mh" data-spec="Death Mark no Slice">
+<h2>Death Mark no Slice · Main hand</h2>
 <p class="meta">Talents <code>005320011-320003-025210231321101151</code> · off hand fixed:
 <a href="https://www.wowhead.com/forever/item=871" target="_blank" rel="noopener">Flurry Axe</a>
 · top 30 of 495 one-hand main-hand weapons · ±2.5 DPS per result (95%)</p>
-<div class="scroll"><table class="rank stack"><thead><tr><th class="n">#</th><th>Weapon</th><th>Type</th><th class="n">iLvl</th><th>Source</th>
+<div class="scroll"><table class="rank"><thead><tr><th class="n">#</th><th>Weapon</th><th>Type</th><th class="n">iLvl</th><th>Source</th>
 <th class="n">DPS</th><th class="n">vs #1</th></tr></thead><tbody>
 <tr><td class="n">1</td><td><a href="https://www.wowhead.com/forever/item=17068" target="_blank" rel="noopener" class="q-epic">Deathbringer</a></td><td>Axe</td><td class="n">70</td><td class="src">Onyxia&#x27;s Lair (Raid) Onyxia</td><td class="n dps"><span class="bar" style="width:100.0%"></span><b>1157.0</b></td><td class="n ">—</td></tr>
 <tr><td class="n">2</td><td><a href="https://www.wowhead.com/forever/item=278218" target="_blank" rel="noopener" class="q-epic">Rumination</a></td><td>Sword</td><td class="n">70</td><td class="src">Hyjal Summit (Raid) Vaelorian</td><td class="n dps"><span class="bar" style="width:85.2%"></span><b>1149.6</b></td><td class="n neg">-7.4</td></tr>
@@ -106,51 +100,12 @@ html { scroll-padding-top:16px; }
 <tr><td class="n">30</td><td><a href="https://www.wowhead.com/forever/item=19104" target="_blank" rel="noopener" class="q-rare">Stormstrike Hammer</a></td><td>Mace</td><td class="n">65</td><td class="src">Sold by Gaelden Hammersmith +1</td><td class="n dps"><span class="bar" style="width:6.0%"></span><b>1110.2</b></td><td class="n neg">-46.8</td></tr>
 </tbody></table></div>
 </section>
-<section id="dm_noslice_dd">
-<h2><span class="num">2</span>Death Mark no Slice · Distracting Dagger OH <span class="hand">Main hand</span></h2>
-<p class="meta">Talents <code>005320011-320003-025210231321101151</code> · off hand fixed:
-<a href="https://www.wowhead.com/forever/item=18392" target="_blank" rel="noopener">Distracting Dagger</a>
-· top 30 of 495 one-hand main-hand weapons · ±2.3 DPS per result (95%)</p>
-<div class="scroll"><table class="rank stack"><thead><tr><th class="n">#</th><th>Weapon</th><th>Type</th><th class="n">iLvl</th><th>Source</th>
-<th class="n">DPS</th><th class="n">vs #1</th></tr></thead><tbody>
-<tr><td class="n">1</td><td><a href="https://www.wowhead.com/forever/item=17068" target="_blank" rel="noopener" class="q-epic">Deathbringer</a></td><td>Axe</td><td class="n">70</td><td class="src">Onyxia&#x27;s Lair (Raid) Onyxia</td><td class="n dps"><span class="bar" style="width:100.0%"></span><b>1155.3</b></td><td class="n ">—</td></tr>
-<tr><td class="n">2</td><td><a href="https://www.wowhead.com/forever/item=278218" target="_blank" rel="noopener" class="q-epic">Rumination</a></td><td>Sword</td><td class="n">70</td><td class="src">Hyjal Summit (Raid) Vaelorian</td><td class="n dps"><span class="bar" style="width:93.9%"></span><b>1152.4</b></td><td class="n neg">-2.8</td></tr>
-<tr><td class="n">3</td><td><a href="https://www.wowhead.com/forever/item=272452" target="_blank" rel="noopener" class="q-epic">Premier High Warlord&#x27;s Blade</a></td><td>Sword</td><td class="n">65</td><td class="src">PVP</td><td class="n dps"><span class="bar" style="width:83.6%"></span><b>1147.6</b></td><td class="n neg">-7.6</td></tr>
-<tr><td class="n">4</td><td><a href="https://www.wowhead.com/forever/item=272592" target="_blank" rel="noopener" class="q-epic">Premier High Warlord&#x27;s Cleaver</a></td><td>Axe</td><td class="n">65</td><td class="src">PVP</td><td class="n dps"><span class="bar" style="width:83.6%"></span><b>1147.6</b></td><td class="n neg">-7.6</td></tr>
-<tr><td class="n">5</td><td><a href="https://www.wowhead.com/forever/item=272597" target="_blank" rel="noopener" class="q-epic">Premier High Warlord&#x27;s Right Claw</a></td><td>Fist</td><td class="n">65</td><td class="src">PVP</td><td class="n dps"><span class="bar" style="width:83.6%"></span><b>1147.6</b></td><td class="n neg">-7.6</td></tr>
-<tr><td class="n">6</td><td><a href="https://www.wowhead.com/forever/item=272600" target="_blank" rel="noopener" class="q-epic">Premier High Warlord&#x27;s Bludgeon</a></td><td>Mace</td><td class="n">65</td><td class="src">PVP</td><td class="n dps"><span class="bar" style="width:83.6%"></span><b>1147.6</b></td><td class="n neg">-7.6</td></tr>
-<tr><td class="n">7</td><td><a href="https://www.wowhead.com/forever/item=272693" target="_blank" rel="noopener" class="q-epic">Premier Grand Marshal&#x27;s Longsword</a></td><td>Sword</td><td class="n">65</td><td class="src">PVP</td><td class="n dps"><span class="bar" style="width:83.6%"></span><b>1147.6</b></td><td class="n neg">-7.6</td></tr>
-<tr><td class="n">8</td><td><a href="https://www.wowhead.com/forever/item=272839" target="_blank" rel="noopener" class="q-epic">Premier Grand Marshal&#x27;s Handaxe</a></td><td>Axe</td><td class="n">65</td><td class="src">PVP</td><td class="n dps"><span class="bar" style="width:83.6%"></span><b>1147.6</b></td><td class="n neg">-7.6</td></tr>
-<tr><td class="n">9</td><td><a href="https://www.wowhead.com/forever/item=272844" target="_blank" rel="noopener" class="q-epic">Premier Grand Marshal&#x27;s Right Hand Blade</a></td><td>Fist</td><td class="n">65</td><td class="src">PVP</td><td class="n dps"><span class="bar" style="width:83.6%"></span><b>1147.6</b></td><td class="n neg">-7.6</td></tr>
-<tr><td class="n">10</td><td><a href="https://www.wowhead.com/forever/item=272847" target="_blank" rel="noopener" class="q-epic">Premier Grand Marshal&#x27;s Punisher</a></td><td>Mace</td><td class="n">65</td><td class="src">PVP</td><td class="n dps"><span class="bar" style="width:83.6%"></span><b>1147.6</b></td><td class="n neg">-7.6</td></tr>
-<tr><td class="n">11</td><td><a href="https://www.wowhead.com/forever/item=278224" target="_blank" rel="noopener" class="q-epic">Yjn&#x27;raathma, Sword of the Still Wind</a></td><td>Sword</td><td class="n">70</td><td class="src">—</td><td class="n dps"><span class="bar" style="width:81.4%"></span><b>1146.7</b></td><td class="n neg">-8.6</td></tr>
-<tr><td class="n">12</td><td><a href="https://www.wowhead.com/forever/item=17075" target="_blank" rel="noopener" class="q-epic">Vis&#x27;kag the Bloodletter</a></td><td>Sword</td><td class="n">70</td><td class="src">Onyxia&#x27;s Lair (Raid) Onyxia</td><td class="n dps"><span class="bar" style="width:77.5%"></span><b>1144.9</b></td><td class="n neg">-10.4</td></tr>
-<tr><td class="n">13</td><td><a href="https://www.wowhead.com/forever/item=278555" target="_blank" rel="noopener" class="q-epic">Deepscar Knucklebreaker</a></td><td>Mace</td><td class="n">70</td><td class="src">The Barrow Deeps (Raid) Chillhowl<div class="bonus">Humanoid +15 Attack Power. +15 Ranged Attack Power. (inactive on this target)</div></td><td class="n dps"><span class="bar" style="width:76.0%"></span><b>1144.1</b></td><td class="n neg">-11.1</td></tr>
-<tr><td class="n">14</td><td><a href="https://www.wowhead.com/forever/item=272596" target="_blank" rel="noopener" class="q-epic">Premier High Warlord&#x27;s Razor</a></td><td>Dagger</td><td class="n">65</td><td class="src">PVP</td><td class="n dps"><span class="bar" style="width:69.0%"></span><b>1140.9</b></td><td class="n neg">-14.4</td></tr>
-<tr><td class="n">15</td><td><a href="https://www.wowhead.com/forever/item=272843" target="_blank" rel="noopener" class="q-epic">Premier Grand Marshal&#x27;s Dirk</a></td><td>Dagger</td><td class="n">65</td><td class="src">PVP</td><td class="n dps"><span class="bar" style="width:69.0%"></span><b>1140.9</b></td><td class="n neg">-14.4</td></tr>
-<tr><td class="n">16</td><td><a href="https://www.wowhead.com/forever/item=278227" target="_blank" rel="noopener" class="q-epic">Dreadmire Hatchet</a></td><td>Axe</td><td class="n">70</td><td class="src">Hyjal Summit (Raid) Old Gloomlurker<div class="bonus">Elemental +21 Attack Power. +21 Ranged Attack Power. (inactive on this target)</div></td><td class="n dps"><span class="bar" style="width:61.9%"></span><b>1137.6</b></td><td class="n neg">-17.7</td></tr>
-<tr><td class="n">17</td><td><a href="https://www.wowhead.com/forever/item=22384" target="_blank" rel="noopener" class="q-epic">Persuader</a> <span class="tag">current</span></td><td>Mace</td><td class="n">63</td><td class="src">Blacksmithing</td><td class="n dps"><span class="bar" style="width:56.8%"></span><b>1135.2</b></td><td class="n neg">-20.1</td></tr>
-<tr><td class="n">18</td><td><a href="https://www.wowhead.com/forever/item=1728" target="_blank" rel="noopener" class="q-epic">Teebu&#x27;s Blazing Longsword</a></td><td>Sword</td><td class="n">65</td><td class="src">—</td><td class="n dps"><span class="bar" style="width:44.5%"></span><b>1129.5</b></td><td class="n neg">-25.7</td></tr>
-<tr><td class="n">19</td><td><a href="https://www.wowhead.com/forever/item=278461" target="_blank" rel="noopener" class="q-epic">Secare&#x27;alas, Edge of Shattering Skies</a></td><td>Dagger</td><td class="n">70</td><td class="src">—<div class="bonus">Dragonkin (inactive on this target)</div></td><td class="n dps"><span class="bar" style="width:37.4%"></span><b>1126.2</b></td><td class="n neg">-29.1</td></tr>
-<tr><td class="n">20</td><td><a href="https://www.wowhead.com/forever/item=278447" target="_blank" rel="noopener" class="q-epic">Sacred Glade Talwar</a></td><td>Sword</td><td class="n">70</td><td class="src">Hyjal Summit (Raid) Council of Thorns</td><td class="n dps"><span class="bar" style="width:28.7%"></span><b>1122.2</b></td><td class="n neg">-33.1</td></tr>
-<tr><td class="n">21</td><td><a href="https://www.wowhead.com/forever/item=12590" target="_blank" rel="noopener" class="q-epic">Felstriker</a></td><td>Dagger</td><td class="n">63</td><td class="src">Blackrock Spire (Dungeon) Warchief Rend Blackhand</td><td class="n dps"><span class="bar" style="width:28.3%"></span><b>1122.0</b></td><td class="n neg">-33.3</td></tr>
-<tr><td class="n">22</td><td><a href="https://www.wowhead.com/forever/item=6622" target="_blank" rel="noopener" class="q-rare">Sword of Zeal</a></td><td>Sword</td><td class="n">63</td><td class="src">—</td><td class="n dps"><span class="bar" style="width:23.4%"></span><b>1119.7</b></td><td class="n neg">-35.5</td></tr>
-<tr><td class="n">23</td><td><a href="https://www.wowhead.com/forever/item=278220" target="_blank" rel="noopener" class="q-epic">Stormwraith&#x27;s Talon</a></td><td>Fist</td><td class="n">70</td><td class="src">Hyjal Summit (Raid) Sylvestris Dusksong</td><td class="n dps"><span class="bar" style="width:21.9%"></span><b>1119.0</b></td><td class="n neg">-36.2</td></tr>
-<tr><td class="n">24</td><td><a href="https://www.wowhead.com/forever/item=11684" target="_blank" rel="noopener" class="q-epic">Ironfoe</a></td><td>Mace</td><td class="n">60</td><td class="src">Blackrock Depths (Dungeon) Emperor Dagran Thaurissan<div class="bonus">Orc (inactive on this target)</div></td><td class="n dps"><span class="bar" style="width:18.0%"></span><b>1117.2</b></td><td class="n neg">-38.0</td></tr>
-<tr><td class="n">25</td><td><a href="https://www.wowhead.com/forever/item=12940" target="_blank" rel="noopener" class="q-rare">Dal&#x27;Rend&#x27;s Sacred Charge</a></td><td>Sword</td><td class="n">63</td><td class="src">Blackrock Spire (Dungeon) Warchief Rend Blackhand</td><td class="n dps"><span class="bar" style="width:15.9%"></span><b>1116.3</b></td><td class="n neg">-39.0</td></tr>
-<tr><td class="n">26</td><td><a href="https://www.wowhead.com/forever/item=2244" target="_blank" rel="noopener" class="q-epic">Krol Blade</a></td><td>Sword</td><td class="n">56</td><td class="src">—</td><td class="n dps"><span class="bar" style="width:14.6%"></span><b>1115.7</b></td><td class="n neg">-39.6</td></tr>
-<tr><td class="n">27</td><td><a href="https://www.wowhead.com/forever/item=279259" target="_blank" rel="noopener" class="q-epic">Ironwood Blade</a></td><td>Sword</td><td class="n">65</td><td class="src">Blacksmithing</td><td class="n dps"><span class="bar" style="width:11.6%"></span><b>1114.3</b></td><td class="n neg">-41.0</td></tr>
-<tr><td class="n">28</td><td><a href="https://www.wowhead.com/forever/item=10847" target="_blank" rel="noopener" class="q-epic">Dragon&#x27;s Call</a></td><td>Sword</td><td class="n">57</td><td class="src">The Temple of Atal&#x27;Hakkar (Dungeon) Shade of Eranikus</td><td class="n dps"><span class="bar" style="width:9.2%"></span><b>1113.2</b></td><td class="n neg">-42.1</td></tr>
-<tr><td class="n">29</td><td><a href="https://www.wowhead.com/forever/item=280207" target="_blank" rel="noopener" class="q-epic">Amalgamation Splitter</a></td><td>Axe</td><td class="n">70</td><td class="src">Hyjal Summit (Raid) Valdrus Blackthorne</td><td class="n dps"><span class="bar" style="width:9.1%"></span><b>1113.1</b></td><td class="n neg">-42.2</td></tr>
-<tr><td class="n">30</td><td><a href="https://www.wowhead.com/forever/item=228162" target="_blank" rel="noopener" class="q-epic">Deceit</a></td><td>Dagger</td><td class="n">70</td><td class="src">—</td><td class="n dps"><span class="bar" style="width:6.0%"></span><b>1111.7</b></td><td class="n neg">-43.6</td></tr>
-</tbody></table></div>
-</section>
-<section id="asn_muti">
-<h2><span class="num">3</span>Asn Muti (daggers) <span class="hand">Main hand</span></h2>
+<section id="asn_muti" data-hand="mh" data-spec="Asn Muti (daggers)">
+<h2>Asn Muti (daggers) · Main hand</h2>
 <p class="meta">Talents <code>00530311231251031-32030302020103-001</code> · off hand fixed:
 <a href="https://www.wowhead.com/forever/item=18392" target="_blank" rel="noopener">Distracting Dagger</a>
 · top 30 of 146 daggers · ±2.6 DPS per result (95%)</p>
-<div class="scroll"><table class="rank stack"><thead><tr><th class="n">#</th><th>Weapon</th><th>Type</th><th class="n">iLvl</th><th>Source</th>
+<div class="scroll"><table class="rank"><thead><tr><th class="n">#</th><th>Weapon</th><th>Type</th><th class="n">iLvl</th><th>Source</th>
 <th class="n">DPS</th><th class="n">vs #1</th></tr></thead><tbody>
 <tr><td class="n">1</td><td><a href="https://www.wowhead.com/forever/item=278461" target="_blank" rel="noopener" class="q-epic">Secare&#x27;alas, Edge of Shattering Skies</a></td><td>Dagger</td><td class="n">70</td><td class="src">—<div class="bonus">Dragonkin (inactive on this target)</div></td><td class="n dps"><span class="bar" style="width:100.0%"></span><b>1036.5</b></td><td class="n ">—</td></tr>
 <tr><td class="n">2</td><td><a href="https://www.wowhead.com/forever/item=12590" target="_blank" rel="noopener" class="q-epic">Felstriker</a></td><td>Dagger</td><td class="n">63</td><td class="src">Blackrock Spire (Dungeon) Warchief Rend Blackhand</td><td class="n dps"><span class="bar" style="width:95.6%"></span><b>1034.5</b></td><td class="n neg">-2.0</td></tr>
@@ -184,12 +139,12 @@ html { scroll-padding-top:16px; }
 <tr><td class="n">30</td><td><a href="https://www.wowhead.com/forever/item=12062" target="_blank" rel="noopener" class="q-uncommon">Skilled Fighting Blade</a></td><td>Dagger</td><td class="n">60</td><td class="src">Quest Jail Break!</td><td class="n dps"><span class="bar" style="width:6.0%"></span><b>994.4</b></td><td class="n neg">-42.0</td></tr>
 </tbody></table></div>
 </section>
-<section id="combat_venom">
-<h2><span class="num">4</span>Combat Venom <span class="hand">Main hand</span></h2>
+<section id="combat_venom" data-hand="mh" data-spec="Combat Venom">
+<h2>Combat Venom · Main hand</h2>
 <p class="meta">Talents <code>00530320241001-320013220201232115</code> · off hand fixed:
 <a href="https://www.wowhead.com/forever/item=871" target="_blank" rel="noopener">Flurry Axe</a>
 · top 30 of 495 one-hand main-hand weapons · ±2.5 DPS per result (95%)</p>
-<div class="scroll"><table class="rank stack"><thead><tr><th class="n">#</th><th>Weapon</th><th>Type</th><th class="n">iLvl</th><th>Source</th>
+<div class="scroll"><table class="rank"><thead><tr><th class="n">#</th><th>Weapon</th><th>Type</th><th class="n">iLvl</th><th>Source</th>
 <th class="n">DPS</th><th class="n">vs #1</th></tr></thead><tbody>
 <tr><td class="n">1</td><td><a href="https://www.wowhead.com/forever/item=17068" target="_blank" rel="noopener" class="q-epic">Deathbringer</a></td><td>Axe</td><td class="n">70</td><td class="src">Onyxia&#x27;s Lair (Raid) Onyxia</td><td class="n dps"><span class="bar" style="width:100.0%"></span><b>1054.7</b></td><td class="n ">—</td></tr>
 <tr><td class="n">2</td><td><a href="https://www.wowhead.com/forever/item=278218" target="_blank" rel="noopener" class="q-epic">Rumination</a></td><td>Sword</td><td class="n">70</td><td class="src">Hyjal Summit (Raid) Vaelorian</td><td class="n dps"><span class="bar" style="width:86.9%"></span><b>1047.9</b></td><td class="n neg">-6.9</td></tr>
@@ -222,13 +177,13 @@ html { scroll-padding-top:16px; }
 <tr><td class="n">29</td><td><a href="https://www.wowhead.com/forever/item=278222" target="_blank" rel="noopener" class="q-epic">Beastbreaker</a></td><td>Mace</td><td class="n">70</td><td class="src">Hyjal Summit (Raid) Elder Minderel<div class="bonus">Beast +15 Attack Power. +15 Ranged Attack Power. (inactive on this target)</div></td><td class="n dps"><span class="bar" style="width:11.2%"></span><b>1008.1</b></td><td class="n neg">-46.7</td></tr>
 <tr><td class="n">30</td><td><a href="https://www.wowhead.com/forever/item=250618" target="_blank" rel="noopener" class="q-rare">Bagh Nakh</a></td><td>Fist</td><td class="n">63</td><td class="src">Blacksmithing</td><td class="n dps"><span class="bar" style="width:6.0%"></span><b>1005.3</b></td><td class="n neg">-49.4</td></tr>
 </tbody></table></div>
-</section><h2 class="group">Off hand rankings<small>Main hand fixed, off hand swapped.</small></h2>
-<section id="dm_noslice_oh">
-<h2><span class="num">5</span>Death Mark no Slice <span class="hand">Off hand</span></h2>
+</section>
+<section id="dm_noslice_oh" data-hand="oh" data-spec="Death Mark no Slice">
+<h2>Death Mark no Slice · Off hand</h2>
 <p class="meta">Talents <code>005320011-320003-025210231321101151</code> · main hand fixed:
 <a href="https://www.wowhead.com/forever/item=22384" target="_blank" rel="noopener">Persuader</a>
 · top 30 of 330 one-hand and off-hand weapons · ±2.3 DPS per result (95%)</p>
-<div class="scroll"><table class="rank stack"><thead><tr><th class="n">#</th><th>Weapon</th><th>Type</th><th class="n">iLvl</th><th>Source</th>
+<div class="scroll"><table class="rank"><thead><tr><th class="n">#</th><th>Weapon</th><th>Type</th><th class="n">iLvl</th><th>Source</th>
 <th class="n">DPS</th><th class="n">vs #1</th></tr></thead><tbody>
 <tr><td class="n">1</td><td><a href="https://www.wowhead.com/forever/item=18202" target="_blank" rel="noopener" class="q-epic">Eskhandar&#x27;s Left Claw</a></td><td>Fist</td><td class="n">70</td><td class="src">Hyjal Summit (Raid) Bandalar, Summit Guardian</td><td class="n dps"><span class="bar" style="width:100.0%"></span><b>1138.6</b></td><td class="n ">—</td></tr>
 <tr><td class="n">2</td><td><a href="https://www.wowhead.com/forever/item=18392" target="_blank" rel="noopener" class="q-rare">Distracting Dagger</a></td><td>Dagger</td><td class="n">62</td><td class="src">Dire Maul (Dungeon) Prince Tortheldrin</td><td class="n dps"><span class="bar" style="width:77.2%"></span><b>1135.2</b></td><td class="n neg">-3.4</td></tr>
@@ -262,12 +217,12 @@ html { scroll-padding-top:16px; }
 <tr><td class="n">30</td><td><a href="https://www.wowhead.com/forever/item=272598" target="_blank" rel="noopener" class="q-epic">Premier High Warlord&#x27;s Left Claw</a></td><td>Fist</td><td class="n">65</td><td class="src">PVP</td><td class="n dps"><span class="bar" style="width:6.0%"></span><b>1124.6</b></td><td class="n neg">-14.1</td></tr>
 </tbody></table></div>
 </section>
-<section id="asn_muti_oh">
-<h2><span class="num">6</span>Asn Muti (daggers) <span class="hand">Off hand</span></h2>
+<section id="asn_muti_oh" data-hand="oh" data-spec="Asn Muti (daggers)">
+<h2>Asn Muti (daggers) · Off hand</h2>
 <p class="meta">Talents <code>00530311231251031-32030302020103-001</code> · main hand fixed:
 <a href="https://www.wowhead.com/forever/item=12590" target="_blank" rel="noopener">Felstriker</a>
 · top 30 of 105 daggers · ±2.9 DPS per result (95%)</p>
-<div class="scroll"><table class="rank stack"><thead><tr><th class="n">#</th><th>Weapon</th><th>Type</th><th class="n">iLvl</th><th>Source</th>
+<div class="scroll"><table class="rank"><thead><tr><th class="n">#</th><th>Weapon</th><th>Type</th><th class="n">iLvl</th><th>Source</th>
 <th class="n">DPS</th><th class="n">vs #1</th></tr></thead><tbody>
 <tr><td class="n">1</td><td><a href="https://www.wowhead.com/forever/item=272596" target="_blank" rel="noopener" class="q-epic">Premier High Warlord&#x27;s Razor</a></td><td>Dagger</td><td class="n">65</td><td class="src">PVP</td><td class="n dps"><span class="bar" style="width:100.0%"></span><b>1050.9</b></td><td class="n ">—</td></tr>
 <tr><td class="n">2</td><td><a href="https://www.wowhead.com/forever/item=272843" target="_blank" rel="noopener" class="q-epic">Premier Grand Marshal&#x27;s Dirk</a></td><td>Dagger</td><td class="n">65</td><td class="src">PVP</td><td class="n dps"><span class="bar" style="width:100.0%"></span><b>1050.9</b></td><td class="n ">+0.0</td></tr>
@@ -301,12 +256,12 @@ html { scroll-padding-top:16px; }
 <tr><td class="n">30</td><td><a href="https://www.wowhead.com/forever/item=12062" target="_blank" rel="noopener" class="q-uncommon">Skilled Fighting Blade</a></td><td>Dagger</td><td class="n">60</td><td class="src">Quest Jail Break!</td><td class="n dps"><span class="bar" style="width:6.0%"></span><b>1024.4</b></td><td class="n neg">-26.6</td></tr>
 </tbody></table></div>
 </section>
-<section id="combat_venom_oh">
-<h2><span class="num">7</span>Combat Venom <span class="hand">Off hand</span></h2>
+<section id="combat_venom_oh" data-hand="oh" data-spec="Combat Venom">
+<h2>Combat Venom · Off hand</h2>
 <p class="meta">Talents <code>00530320241001-320013220201232115</code> · main hand fixed:
 <a href="https://www.wowhead.com/forever/item=22384" target="_blank" rel="noopener">Persuader</a>
 · top 30 of 330 one-hand and off-hand weapons · ±2.3 DPS per result (95%)</p>
-<div class="scroll"><table class="rank stack"><thead><tr><th class="n">#</th><th>Weapon</th><th>Type</th><th class="n">iLvl</th><th>Source</th>
+<div class="scroll"><table class="rank"><thead><tr><th class="n">#</th><th>Weapon</th><th>Type</th><th class="n">iLvl</th><th>Source</th>
 <th class="n">DPS</th><th class="n">vs #1</th></tr></thead><tbody>
 <tr><td class="n">1</td><td><a href="https://www.wowhead.com/forever/item=278218" target="_blank" rel="noopener" class="q-epic">Rumination</a></td><td>Sword</td><td class="n">70</td><td class="src">Hyjal Summit (Raid) Vaelorian</td><td class="n dps"><span class="bar" style="width:100.0%"></span><b>1046.6</b></td><td class="n ">—</td></tr>
 <tr><td class="n">2</td><td><a href="https://www.wowhead.com/forever/item=18202" target="_blank" rel="noopener" class="q-epic">Eskhandar&#x27;s Left Claw</a></td><td>Fist</td><td class="n">70</td><td class="src">Hyjal Summit (Raid) Bandalar, Summit Guardian</td><td class="n dps"><span class="bar" style="width:65.4%"></span><b>1038.5</b></td><td class="n neg">-8.1</td></tr>
@@ -342,7 +297,22 @@ html { scroll-padding-top:16px; }
 </section>
 <p class="meta" style="margin-top:28px">wowsimcli built from wowsims/forever master 7228a54 (2026-12-15) · item links go to Wowhead (Forever).</p>
 </main>
-<script>{for(const c of document.querySelectorAll('.stack td')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}</script>
+<script>{
+const all = [...document.querySelectorAll('section[data-hand]')], btns = [...document.querySelectorAll('nav button')];
+let now = all.find(s => '#' + s.id === location.hash) || all[0];
+const show = s => {
+  now = s || now;
+  for (const x of all) x.hidden = x !== now;
+  for (const b of btns) b.setAttribute('aria-pressed', b.dataset.hand ? b.dataset.hand === now.dataset.hand : b.dataset.spec === now.dataset.spec);
+};
+for (const b of btns) b.onclick = () => {
+  const want = {...now.dataset, ...b.dataset};
+  show(all.find(s => s.dataset.hand === want.hand && s.dataset.spec === want.spec));
+  history.replaceState(null, '', '#' + now.id);
+};
+addEventListener('hashchange', () => show(all.find(s => '#' + s.id === location.hash)));
+show();
+}</script>
 <script>const whTooltips = {colorLinks: false, iconizeLinks: true, renameLinks: false};</script>
 <script src="https://wow.zamimg.com/js/tooltips.js"></script>
 </body></html>
